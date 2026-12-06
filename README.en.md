@@ -530,6 +530,20 @@ The rules only work on plaintext HTTP; over HTTPS the plugin sees only the domai
 | Purpose of SMB handshake data | The Shanghai sample passes matched packets to the device-fingerprint module. Server-side use unknown. |
 | Different policies pushed per region | No cross-region records for the same version. No samples from Xinjiang or Tibet to check. |
 
+## Reader reports (2026-12)
+
+After publication, readers compared their own devices in the V2EX comments. The useful ones, with source and verification status:
+
+| Report | Source | Verification |
+|---|---|---|
+| China Unicom ships a similar plugin. A Unicom G7615V1 runs `cuinform-inner`; Lua recovered from its `init.bin` behaves the same as this plugin. | V2EX t/1257838 #102 | No Unicom sample here; not re-checked. |
+| More than two provinces. Users on Guangdong Telecom and Shanghai Telecom saw the process on their own ONTs; another user found a third fingerprint. | t/1257838 #84, #107, #11 | Consistent with the two samples here. |
+| A separate QoE component uploads the full device list, has remote control, and downloads ISOs from open-source mirrors daily for speed tests, using the customer's bandwidth. | t/1257838 #11 (tcpdump) | Not in this plugin's source; a different component. |
+| "Bridge mode" may be a route+bridge hybrid: the router can dial PPPoE, yet a PC plugged into the ONT LAN port also gets online. Check: unplug the router, plug a PC into the ONT LAN port without dialing; if it gets online, it is not pure bridge. | t/1257838 #36, #41 | Not re-checked. |
+| Stock quote APIs still use plain HTTP. Tencent's securities quote API defaults to HTTP, which is what lets `coll_domain` extract codes. | t/1258126 #19 | External. |
+| Video-platform domains in memory. | t/1257838 #118 | The Zhejiang sample's runtime memory holds about 2,000 domain strings, including Bilibili, iQiyi, Douyin, Kuaishou, Youku and Tencent Video, mixed with shopping, gaming and government sites. No per-account rule (such as Bilibili `mid`) or per-video record, and no "domain + MAC + UA + time" record structure, was found. Purpose cannot be determined from the code. Not present in the Shanghai sample's memory. |
+| `Proxy-Authorization` | t/1257838 #118 | Only LuaSocket's standard header table; it does not mean the plugin collects proxy credentials. Raw packet capture is real: see `rawpkt`, `pcap_udp`, `termact`. |
+
 ## Files
 
 | Sample | Complete Lua source | Original `init.bin` | Modules and original lines | Source excerpts |
